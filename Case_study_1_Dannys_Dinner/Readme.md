@@ -5,13 +5,6 @@
   <b>My SQL Learning Journey | Data Analytics Skill Class</b>
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/SQL-MySQL-blue?style=for-the-badge&logo=mysql&logoColor=white">
-  <img src="https://img.shields.io/badge/Level-Beginner%20to%20Intermediate-green?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Questions-10-orange?style=for-the-badge">
-</p>
-
----
 
 ## 📌 About the Project
 
@@ -107,16 +100,6 @@ Sushi receives double points, so I used `product_id = 3` in my calculation.
 ---
 
 ## 🛠️ SQL Skills Practised
-
-<p>
-  <img src="https://img.shields.io/badge/Joins-1E90FF?style=flat-square">
-  <img src="https://img.shields.io/badge/Aggregations-green?style=flat-square">
-  <img src="https://img.shields.io/badge/Subqueries-orange?style=flat-square">
-  <img src="https://img.shields.io/badge/CTEs-purple?style=flat-square">
-  <img src="https://img.shields.io/badge/Window_Functions-red?style=flat-square">
-  <img src="https://img.shields.io/badge/CASE_WHEN-blue?style=flat-square">
-</p>
-
 - **Basic SQL:** SELECT, WHERE, DISTINCT, ORDER BY
 - **Joins:** INNER JOIN, LEFT JOIN
 - **Aggregations:** SUM(), COUNT(), MIN(), MAX()
