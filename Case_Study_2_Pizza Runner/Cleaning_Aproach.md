@@ -14,52 +14,6 @@ The goal is not to change data just to make it look clean. My approach is to:
 4. Apply transformations based on the issues found.
 5. Validate the cleaned results before starting analysis.
 
-## Repository structure
-
-```text
-Pizza-Runner-SQL/
-│
-├── README.md
-├── 01_Pizza_Runner_Original_Data.sql
-├── 02_Pizza_Runner_Data_Cleaning.sql
-└── 03_Pizza_Runner_Analysis.sql
-```
-
-> The cleaning script expects the imported source tables to use the `pz_` prefix and requires MySQL 8.0+.
-
-## Data cleaning workflow
-
-```mermaid
-flowchart TD
-    A["Original Pizza Runner Tables"] --> B["Data Profiling"]
-    B --> C["Inspect columns, data types and row counts"]
-    C --> D["Identify NULLs, text NULLs, blanks, duplicates and multi-value fields"]
-
-    D --> E["Customer Orders"]
-    D --> F["Runner Orders"]
-    D --> G["Pizza Recipes"]
-
-    E --> E1["Create cleaned copy"]
-    E1 --> E2["Standardize exclusions and extras missing values"]
-    E2 --> E3["Identify exact duplicate"]
-    E3 --> E4["Remove one confirmed duplicate"]
-    E4 --> E5["Use JSON_TABLE to split extras and exclusions"]
-    E5 --> H["Validate cleaned outputs"]
-
-    F --> F1["Create cleaned copy"]
-    F1 --> F2["Standardize missing values"]
-    F2 --> F3["Remove km and minute unit text"]
-    F3 --> F4["Convert columns to DATETIME, DECIMAL and INT"]
-    F4 --> H
-
-    G --> G1["Inspect comma-separated topping IDs"]
-    G1 --> G2["Convert list to JSON array format"]
-    G2 --> G3["Use JSON_TABLE to create one row per topping"]
-    G3 --> H
-
-    H --> I["Cleaned tables ready for SQL analysis"]
-```
-
 ## 1. Data profiling
 
 Before cleaning, I inspected all six tables using `SELECT *`, `DESCRIBE` and `COUNT(*)`.
